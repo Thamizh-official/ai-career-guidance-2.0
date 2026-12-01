@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | AI Career Guidance Ecosystem</title>
+  <meta name="description" content="A premium AI-powered Career Guidance and Vacancy matching ecosystem cataloging courses from 10th Standard up to PhD.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-logo">
+            <svg viewBox="0 0 24 24">
+              <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12C20,14.4 18.9,16.5 17.2,18L15.8,16.6C17.2,15.5 18,13.8 18,12A6,6 0 0,0 12,6A6,6 0 0,0 6,12C6,13.8 6.8,15.5 8.2,16.6L6.8,18C5.1,16.5 4,14.4 4,12A8,8 0 0,1 12,4M12,8A4,4 0 0,1 16,12C16,13.2 15.5,14.3 14.6,15L13.2,13.6C13.7,13.2 14,12.6 14,12A2,2 0 0,0 12,10A2,2 0 0,0 10,12C10,12.6 10.3,13.2 10.8,13.6L9.4,15C8.5,14.3 8,13.2 8,12A4,4 0 0,1 12,8Z" />
+            </svg>
+          </div>
+          <span class="brand-name">AURA AI</span>
+        </div>
+
+        <nav class="nav-menu">
+          <a class="nav-item active" id="nav-dashboard" onclick="switchSection('dashboard')">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-item" id="nav-matcher" onclick="switchSection('matcher')">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2M12 4C13.7 4 15.3 4.7 16.5 5.8L15.1 7.2C14.2 6.5 13.1 6 12 6C8.7 6 6 8.7 6 12C6 15.3 8.7 18 12 18C14.7 18 17 16.2 17.7 13.8H12V11.8H19.7C19.9 12.5 20 13.2 20 14C20 18.4 17 21.5 12.5 21.5C6.9 21.5 2.5 17.1 2.5 11.5S6.9 1.5 12.5 1.5" />
+            </svg>
+            <span>AI Matcher</span>
+          </a>
+          <a class="nav-item" id="nav-explorer" onclick="switchSection('explorer')">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12,18C11.11,18 10.26,17.8 9.5,17.45L11.56,15.39C11.7,15.4 11.85,15.43 12,15.43C13.89,15.43 15.43,13.89 15.43,12C15.43,11.85 15.4 11.7 15.39,11.56L17.45,9.5C17.8,10.26 18,11.11 18,12C18,15.31 15.31,18 12,18M12,6C12.89,6 13.74,6.2 14.5,6.55L12.44,8.61C12.3,8.6 12.15,8.57 12,8.57C10.11,8.57 8.57,10.11 8.57,12C8.57,12.15 8.6,12.3 8.61,12.44L6.55,14.5C6.2,13.74 6 12.11 6,12C6,8.69 8.69,6 12,6M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+            </svg>
+            <span>Course Explorer</span>
+          </a>
+          <a class="nav-item" id="nav-directory" onclick="switchSection('directory')">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 2H14A2 2 0 0 1 16 4V6H20A2 2 0 0 1 22 8V19A2 2 0 0 1 20 21H4A2 2 0 0 1 2 19V8A2 2 0 0 1 4 6H8V4A2 2 0 0 1 10 2M14 6V4H10V6H14M4 8V19H20V8H4M12 11A2 2 0 0 1 14 13A2 2 0 0 1 12 15A2 2 0 0 1 10 13A2 2 0 0 1 12 11M12 9A4 4 0 0 0 8 13A4 4 0 0 0 12 17A4 4 0 0 0 16 13A4 4 0 0 0 12 9Z" />
+            </svg>
+            <span>Job Directory</span>
+          </a>
+          <a class="nav-item" id="nav-roadmap" onclick="switchSection('roadmap')">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M19,19H5V5H19V19M17,17H7V15H17V17M17,13H7V11H17V13M17,9H7V7H17V9Z" />
+            </svg>
+            <span>Skill Gap & Roadmap</span>
+          </a>
+          <a class="nav-item" id="nav-interview" onclick="switchSection('interview')">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12S6.48 22 12 22 22 17.52 22 12 17.52 2 12 2ZM13 17H11V15H13V17ZM13 13H11V7H13V13Z" />
+            </svg>
+            <span>Interview Prep</span>
+          </a>
+          <a class="nav-item" id="nav-salary" onclick="switchSection('salary')">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7,15H9C9,16.66 10.34,18 12,18C13.66,18 15,16.66 15,15C15,13.34 13.66,12 12,12C9.79,12 8,10.21 8,8C8,5.79 9.79,4 12,4C14.21,4 16,5.79 16,8H14C14,6.9 13.1,6 12,6C10.9,6 10,6.9 10,8C10,9.1 10.9,10 12,10C14.21,10 16,11.79 16,14C16,16.21 14.21,18 12,18C9.79,18 8,16.21 8,14H7Z" />
+            </svg>
+            <span>Salary Predictor</span>
+          </a>
+          <a class="nav-item" id="nav-assistant" onclick="switchSection('assistant')">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2A10 10 0 0 0 2 12A10 10 0 0 0 12 22A10 10 0 0 0 22 12A10 10 0 0 0 12 2M12 4A8 8 0 0 1 20 12A8 8 0 0 1 12 20A8 8 0 0 1 4 12A8 8 0 0 1 12 4M11 7V9H13V7H11M11 11V17H13V11H11Z" />
+            </svg>
+            <span>AI Assistant</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>&copy; 2026 AURA Inc.</p>
+        <p style="margin-top: 0.25rem; font-size: 0.75rem;">AI Career Engine v2.0</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+
+      <!-- ================= DASHBOARD SECTION ================= -->
+      <section id="dashboard" class="page-section active">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Career Ecosystem Dashboard</h1>
+            <p class="section-subtitle">Real-time matching from 10th standard up to PhD credentials.</p>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-text">
+            <div class="hero-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              Updated V2 Engine
+            </div>
+            <h1>Unlock Your True Professional Value</h1>
+            <p>AURA analyzes your academic scores, certificates, and hard skills to map your credentials to 1,000+ verified corporate vacancies, salary distributions, and progressive career roadmaps across all fields.</p>
+            <button class="btn btn-primary" onclick="switchSection('matcher')">
+              Evaluate My Career
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="hero-image">
+            <div class="floating-spheres">
+              <div class="sphere sphere-1"></div>
+              <div class="sphere sphere-2"></div>
+              <div class="sphere sphere-3"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-courses">25+</h3>
+              <p>Course Pathways</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-careers">14+</h3>
+              <p>Specialized Careers</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <h3 id="stat-jobs">1000+</h3>
+              <p>Hiring Companies</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="features-container">
+          <h2 class="features-title">Intelligent 2.0 Capabilities</h2>
+          <div class="features-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="feature-card" onclick="switchSection('assistant')">
+              <div class="feature-header">
+                <div style="color: var(--primary);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </div>
+                <h3>🤖 AURA AI Counselor</h3>
+              </div>
+              <p>Ask real-time questions about study paths, competitive exams, salary ranges, and career switches.</p>
+              <span class="feature-link">Launch AI Chat &rarr;</span>
+            </div>
+
+            <div class="feature-card" onclick="switchSection('roadmap')">
+              <div class="feature-header">
+                <div style="color: var(--warning);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                  </svg>
+                </div>
+                <h3>🎯 Skill Gap & 3-Month Roadmap</h3>
+              </div>
+              <p>Analyze target career skill deficiencies and build milestone-based learning plans linked to 300k+ courses.</p>
+              <span class="feature-link">Build Roadmap &rarr;</span>
+            </div>
+
+            <div class="feature-card" onclick="switchSection('interview')">
+              <div class="feature-header">
+                <div style="color: var(--success);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>
+                  </svg>
+                </div>
+                <h3>💼 AI Interview Prep</h3>
+              </div>
+              <p>Practice role-specific technical & behavioral interview questions with model answers and key keywords.</p>
+              <span class="feature-link">Start Prep &rarr;</span>
+            </div>
+
+            <div class="feature-card" onclick="switchSection('salary')">
+              <div class="feature-header">
+                <div style="color: var(--accent);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                  </svg>
+                </div>
+                <h3>📊 Salary & Growth Predictor</h3>
+              </div>
+              <p>Calculate predicted annual compensation factoring in experience, location tier, and skill ratings.</p>
+              <span class="feature-link">Predict Salary &rarr;</span>
+            </div>
+
+            <div class="feature-card" onclick="switchSection('directory')">
+              <div class="feature-header">
+                <div style="color: var(--secondary);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                </div>
+                <h3>1,000+ Hiring Directory</h3>
+              </div>
+              <p>Browse active vacancies in all engineering, medical, financial, and management fields.</p>
+              <span class="feature-link">Open Directory &rarr;</span>
+            </div>
+
+            <div class="feature-card" onclick="switchSection('explorer')">
+              <div class="feature-header">
+                <div style="color: var(--accent);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </div>
+                <h3>Global Course Explorer</h3>
+              </div>
+              <p>Select your educational tier (10th, 12th, UG, PG) to examine every higher study path available worldwide.</p>
+              <span class="feature-link">Explore Courses &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= AI MATCHER SECTION ================= -->
+      <section id="matcher" class="page-section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">AI Career Evaluator</h1>
+            <p class="section-subtitle">Complete the credentials scan to locate matching companies and jobs.</p>
+          </div>
+        </div>
+
+        <div class="wizard-card">
+          <div class="wizard-steps-nav">
+            <div class="wizard-step-tab active" id="tab-step-1">
+              <span>1</span> Document Scan
+            </div>
+            <div class="wizard-step-tab" id="tab-step-2">
+              <span>2</span> Academic Profile
+            </div>
+            <div class="wizard-step-tab" id="tab-step-3">
+              <span>3</span> Skills Profile
+            </div>
+          </div>
+
+          <div class="wizard-body">
+            
+            <!-- Step 1 Pane: Certificate Scanner -->
+            <div class="wizard-step-pane active" id="pane-step-1">
+              <div class="scanner-grid">
+                <div>
+                  <div class="upload-zone" id="drop-zone" onclick="triggerFileInput()">
+                    <div class="laser-line"></div>
+                    <div class="upload-icon">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                    </div>
+                    <h3>Upload Certificate / Marksheet</h3>
+                    <p>Drag & drop your document here, or <span>browse files</span></p>
+                    <p style="font-size: 0.75rem; color: var(--text-muted);">Supports PDF, PNG, JPG (Simulated Optical Parsing)</p>
+                    <input type="file" id="file-input" style="display: none;" onchange="handleFileSelect(event)">
+                  </div>
+                  
+                  <div class="status-banner success" id="scan-status">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span id="scan-status-text">Scanning successful! Fields filled automatically.</span>
+                  </div>
+                </div>
+
+                <div class="sample-selector-card">
+                  <h4>Try Sample Profiles</h4>
+                  <p style="color: var(--text-secondary); font-size: 0.8rem; margin-bottom: 1rem; line-height: 1.4;">
+                    Click a sample file to simulate an upload scan.
+                  </p>
+                  <div class="sample-buttons" style="max-height: 250px; overflow-y: auto; padding-right: 0.25rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.15rem; letter-spacing: 0.5px;">Academic Credentials</div>
+                    <button class="sample-btn" onclick="simulateScan('10th_certificate.pdf')">
+                      <span>📄 10th_certificate.pdf</span>
+                      <span style="font-size: 0.75rem; color: var(--primary);">Load</span>
+                    </button>
+                    <button class="sample-btn" onclick="simulateScan('12th_science_marksheet.pdf')">
+                      <span>📄 12th_science_marksheet.pdf</span>
+                      <span style="font-size: 0.75rem; color: var(--primary);">Load</span>
+                    </button>
+                    <button class="sample-btn" onclick="simulateScan('ug_cse_degree.pdf')">
+                      <span>📄 ug_cse_degree.pdf</span>
+                      <span style="font-size: 0.75rem; color: var(--primary);">Load</span>
+                    </button>
+                    <button class="sample-btn" onclick="simulateScan('phd_physics_degree.pdf')">
+                      <span>📄 phd_physics_degree.pdf</span>
+                      <span style="font-size: 0.75rem; color: var(--primary);">Load</span>
+                    </button>
+                    <div style="font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; margin: 0.6rem 0 0.15rem 0; letter-spacing: 0.5px;">High-Value Certifications</div>
+                    <button class="sample-btn" onclick="simulateScan('aws_cloud_architect.pdf')">
+                      <span>⚡ aws_cloud_architect.pdf</span>
+                      <span style="font-size: 0.75rem; color: var(--accent);">Load</span>
+                    </button>
+                    <button class="sample-btn" onclick="simulateScan('stanford_cybersecurity.pdf')">
+                      <span>⚡ stanford_cybersecurity.pdf</span>
+                      <span style="font-size: 0.75rem; color: var(--accent);">Load</span>
+                    </button>
+                    <button class="sample-btn" onclick="simulateScan('ca_chartered_accountant.pdf')">
+                      <span>⚡ ca_chartered_accountant.pdf</span>
+                      <span style="font-size: 0.75rem; color: var(--accent);">Load</span>
+                    </button>
+                    <button class="sample-btn" onclick="simulateScan('csir_net_jrf_fellowship.pdf')">
+                      <span>⚡ csir_net_jrf_fellowship.pdf</span>
+                      <span style="font-size: 0.75rem; color: var(--accent);">Load</span>
+                    </button>
+                    <button class="sample-btn" onclick="simulateScan('annamalai_ips_profile.pdf')" style="border-color: var(--secondary);">
+                      <span>🦁 annamalai_ips_profile.pdf</span>
+                      <span style="font-size: 0.75rem; color: var(--secondary);">Load</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 Pane: Educational Journey details -->
+            <div class="wizard-step-pane" id="pane-step-2">
+              <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label>Highest Qualification Level</label>
+                <div class="qualification-cards">
+                  <div class="qual-card" onclick="selectQualificationCard('10th')" id="qual-card-10th">
+                    <h5>10th Standard</h5>
+                    <p>SSLC / Matriculation</p>
+                  </div>
+                  <div class="qual-card" onclick="selectQualificationCard('12th Science')" id="qual-card-12th-Science">
+                    <h5>12th Science</h5>
+                    <p>HSC Science</p>
+                  </div>
+                  <div class="qual-card" onclick="selectQualificationCard('12th Commerce')" id="qual-card-12th-Commerce">
+                    <h5>12th Commerce</h5>
+                    <p>HSC Commerce</p>
+                  </div>
+                  <div class="qual-card" onclick="selectQualificationCard('12th Arts')" id="qual-card-12th-Arts">
+                    <h5>12th Arts</h5>
+                    <p>HSC Humanities</p>
+                  </div>
+                  <div class="qual-card" onclick="selectQualificationCard('Diploma')" id="qual-card-Diploma">
+                    <h5>Diploma</h5>
+                    <p>Polytechnic</p>
+                  </div>
+                  <div class="qual-card" onclick="selectQualificationCard('UG')" id="qual-card-UG">
+                    <h5>Undergrad (UG)</h5>
+                    <p>B.E. / B.Sc / B.Com</p>
+                  </div>
+                  <div class="qual-card" onclick="selectQualificationCard('PG')" id="qual-card-PG">
+                    <h5>Postgrad (PG)</h5>
+                    <p>M.E. / M.Sc / MBA</p>
+                  </div>
+                  <div class="qual-card" onclick="selectQualificationCard('PhD')" id="qual-card-PhD">
+                    <h5>Doctorate (PhD)</h5>
+                    <p>PhD / Research</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="input-name">Candidate Full Name</label>
+                  <input type="text" id="input-name" class="form-control" placeholder="Enter name as per certificate">
+                </div>
+                <div class="form-group">
+                  <label for="input-mark">Academic Marks / GPA</label>
+                  <input type="text" id="input-mark" class="form-control" placeholder="e.g. 93.6% or 8.9 CGPA">
+                </div>
+                <div class="form-group">
+                  <label for="input-stream">Degree Stream / Specialization</label>
+                  <input type="text" id="input-stream" class="form-control" placeholder="e.g. Computer Science, Civil, Physics">
+                </div>
+                <div class="form-group">
+                  <label for="input-institution">School / University Institution</label>
+                  <input type="text" id="input-institution" class="form-control" placeholder="e.g. Anna University, Kendriya Vidyalaya">
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 Pane: Skills Input -->
+            <div class="wizard-step-pane" id="pane-step-3">
+              <div class="skills-container">
+                <div class="form-group">
+                  <label>Skills Currently Possessed</label>
+                  <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem;">
+                    Type skill and press enter, or click suggestion badges below.
+                  </p>
+                  <input type="text" id="skill-input-tag" class="form-control" placeholder="Add skill (e.g. AUTOCAD) and press Enter" onkeydown="handleSkillInput(event)">
+                </div>
+
+                <div class="selected-skills-area" id="skills-display-box">
+                  <div class="selected-skills-placeholder" id="skills-empty-placeholder">No skills added yet. Choose from list below or type above.</div>
+                </div>
+
+                <div class="form-group">
+                  <label>Popular Skills Suggestions</label>
+                  <div class="skill-suggestions-grid" id="suggestions-box">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Onboarding Wizards Controls -->
+            <div class="wizard-footer">
+              <button class="btn btn-secondary" id="btn-wizard-prev" onclick="wizardPrev()" style="visibility: hidden;">
+                &larr; Back
+              </button>
+              <button class="btn btn-primary" id="btn-wizard-next" onclick="wizardNext()">
+                Continue &rarr;
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MATCH RESULTS SECTION ================= -->
+      <section id="results" class="page-section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">AI Career Matches</h1>
+            <p class="section-subtitle" id="results-profile-summary">Recommendations list</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-primary" onclick="exportCareerReport()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              Export Report (PDF/Print)
+            </button>
+            <button class="btn btn-secondary" onclick="switchSection('matcher')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path>
+              </svg>
+              Edit Profile
+            </button>
+          </div>
+        </div>
+
+        <div class="results-dashboard">
+          
+          <!-- Matched Career Column -->
+          <div class="results-sidebar">
+            <div class="results-summary-card" id="results-explanation-card">
+              <h3 id="summary-card-count">Matches Found</h3>
+              <p>Your educational background and skill assets are highly valued in these career tracks.</p>
+            </div>
+            
+            <div class="career-cards-list" id="recommendations-list">
+              <!-- Cards rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Selected Career Detail Card Viewer -->
+          <div class="career-detail-panel" id="detail-pane">
+            <!-- Dynamic career detail content -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ================= COURSE EXPLORER SECTION 2.0 ================= -->
+      <section id="explorer" class="page-section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Global Academic & Course Explorer</h1>
+            <p class="section-subtitle">Discover degrees, diplomas, core subjects, and high-paying career scopes from 10th up to PhD.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openAllCoursesModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right: 0.25rem;">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Browse All 300k+ Courses
+          </button>
+        </div>
+
+        <!-- Explorer View Mode Selector -->
+        <div class="explorer-mode-selector" style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.25rem;">
+          <button class="btn mode-btn btn-primary" id="mode-btn-catalog" onclick="setExplorerMode('catalog')">
+            📚 Global Courses Explorer
+          </button>
+          <button class="btn mode-btn btn-secondary" id="mode-btn-path" onclick="setExplorerMode('path')">
+            🧭 Interactive 5-Step Path Builder
+          </button>
+        </div>
+
+        <!-- Mode 1: Global Courses Catalog & Search (Default View) -->
+        <div id="explorer-catalog-view">
+          
+          <!-- Search & Filter Controls Bar -->
+          <div class="card" style="margin-bottom: 2rem; padding: 1.5rem; border-color: rgba(99, 102, 241, 0.2);">
+            <!-- Live Search Bar -->
+            <div class="form-group" style="margin-bottom: 1.25rem; position: relative;">
+              <label for="advisor-search-academic" style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; display: block;">
+                🔍 Search Academic Degrees, Specializations, or Core Subjects
+              </label>
+              <input type="text" id="advisor-search-academic" class="form-control" placeholder="Search by name or subject (e.g. Artificial Intelligence, Bio-Maths, CA, Mechanical, Physics)..." oninput="runAcademicSearch()" style="padding-left: 1rem; font-size: 1rem;">
+            </div>
+
+            <!-- Stream Category Filter Chips -->
+            <div style="margin-bottom: 1.25rem;">
+              <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 0.5rem;">Filter by Domain Stream:</span>
+              <div class="suggestion-pills-row" id="stream-filter-pills" style="gap: 0.5rem; flex-wrap: wrap;">
+                <span class="suggestion-pill active" onclick="filterExplorerByStream(this, 'all')">ALL STREAMS</span>
+                <span class="suggestion-pill" onclick="filterExplorerByStream(this, 'Tech')">🧪 Science & Engineering</span>
+                <span class="suggestion-pill" onclick="filterExplorerByStream(this, 'Medical')">🩺 Medical & Healthcare</span>
+                <span class="suggestion-pill" onclick="filterExplorerByStream(this, 'Commerce')">💼 Commerce & Finance</span>
+                <span class="suggestion-pill" onclick="filterExplorerByStream(this, 'Arts')">🎨 Arts & Design</span>
+                <span class="suggestion-pill" onclick="filterExplorerByStream(this, 'Diploma')">⚙️ Diploma & Vocational</span>
+              </div>
+            </div>
+
+            <!-- Education Level Filter Tabs -->
+            <div>
+              <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; display: block; margin-bottom: 0.5rem;">Filter by Academic Level:</span>
+              <div class="explorer-tabs" style="justify-content: flex-start; gap: 0.5rem; flex-wrap: wrap;">
+                <button class="explorer-tab-btn active" id="exp-tab-all" onclick="switchExplorerTab('all')">ALL LEVELS</button>
+                <button class="explorer-tab-btn" id="exp-tab-10th" onclick="switchExplorerTab('after10th')">After 10th</button>
+                <button class="explorer-tab-btn" id="exp-tab-12th" onclick="switchExplorerTab('after12th')">After 12th / Diploma</button>
+                <button class="explorer-tab-btn" id="exp-tab-ug" onclick="switchExplorerTab('afterUG')">Undergraduate (UG)</button>
+                <button class="explorer-tab-btn" id="exp-tab-pg" onclick="switchExplorerTab('afterPG')">Postgraduate (PG)</button>
+              </div>
+            </div>
+          </div>
+
+
+
+          <!-- Courses Display Grid -->
+          <div class="explorer-grid" id="explorer-roadmap-grid" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem;">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Search Results Box Container -->
+          <div class="advisor-results-box" id="advisor-results-academic" style="display: none; margin-top: 1.5rem;">
+          </div>
+        </div>
+
+        <!-- Mode 2: Interactive 5-Step Path Builder -->
+        <div id="explorer-path-view" class="path-builder-container" style="display: none;">
+          
+          <!-- Interactive Visual Flowchart Nodes -->
+          <div class="path-flow-timeline" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 2.5rem; flex-wrap: nowrap; overflow-x: auto; background: rgba(15, 18, 36, 0.4); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 20px; backdrop-filter: blur(10px);">
+            
+            <div class="flow-node completed" id="node-step1" onclick="navigateToPathStep(1)">
+              <div class="node-icon">🏫</div>
+              <div class="node-details">
+                <span class="node-label">Step 1</span>
+                <strong class="node-value" id="node-value-step1">10th Standard</strong>
+              </div>
+            </div>
+            
+            <div class="flow-connector" id="connector-step1">&rarr;</div>
+            
+            <div class="flow-node active" id="node-step2" onclick="navigateToPathStep(2)">
+              <div class="node-icon">🔬</div>
+              <div class="node-details">
+                <span class="node-label">Step 2</span>
+                <strong class="node-value" id="node-value-step2">Select Stream</strong>
+              </div>
+            </div>
+            
+            <div class="flow-connector" id="connector-step2">&rarr;</div>
+            
+            <div class="flow-node" id="node-step3" onclick="navigateToPathStep(3)">
+              <div class="node-icon">🎓</div>
+              <div class="node-details">
+                <span class="node-label">Step 3</span>
+                <strong class="node-value" id="node-value-step3">Select UG Degree</strong>
+              </div>
+            </div>
+            
+            <div class="flow-connector" id="connector-step3">&rarr;</div>
+            
+            <div class="flow-node" id="node-step4" onclick="navigateToPathStep(4)">
+              <div class="node-icon">📚</div>
+              <div class="node-details">
+                <span class="node-label">Step 4</span>
+                <strong class="node-value" id="node-value-step4">Select PG Stream</strong>
+              </div>
+            </div>
+            
+            <div class="flow-connector" id="connector-step4">&rarr;</div>
+            
+            <div class="flow-node" id="node-step5" onclick="navigateToPathStep(5)">
+              <div class="node-icon">🔬</div>
+              <div class="node-details">
+                <span class="node-label">Step 5</span>
+                <strong class="node-value" id="node-value-step5">PhD & Research</strong>
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Recommendation Selection Box -->
+          <div class="path-selection-panel" id="path-selection-panel" style="margin-bottom: 2rem;">
+            <h2 class="section-title" id="selection-panel-title" style="text-align: center; margin-bottom: 1.5rem; font-size: 1.5rem;">Choose your 12th Stream / Diploma</h2>
+            <div class="explorer-grid" id="path-options-grid">
+              <!-- Dynamically populated cards -->
+            </div>
+          </div>
+          
+          <!-- Selected Option Details & Final Dashboard Report -->
+          <div class="path-details-dashboard" id="path-details-dashboard" style="display: none; background: rgba(15, 18, 36, 0.6); border: 1px solid var(--border-color); border-radius: 24px; padding: 2rem; margin-top: 2rem; backdrop-filter: blur(16px);">
+            <!-- Populated dynamically -->
+          </div>
+          
+        </div>
+      </section>
+      </section>
+
+      <!-- ================= JOB DIRECTORY SECTION (1000+ Companies) ================= -->
+      <section id="directory" class="page-section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Corporate Hiring Directory</h1>
+            <p class="section-subtitle">Search live hiring company vacancies across all sectors and required skills.</p>
+          </div>
+        </div>
+
+        <!-- Filter Controls bar -->
+        <div class="directory-filters-card">
+          <div class="form-group">
+            <label for="dir-search-name">Search Company Name</label>
+            <input type="text" id="dir-search-name" class="form-control" placeholder="Search (e.g. TATA, Zoho)..." oninput="searchDirectory()">
+          </div>
+          <div class="form-group">
+            <label for="dir-search-skill">Filter by Required Skill</label>
+            <input type="text" id="dir-search-skill" class="form-control" placeholder="Skill (e.g. Python, CAD)..." oninput="searchDirectory()">
+          </div>
+          <div class="form-group">
+            <label for="dir-filter-sector">Industry Sector</label>
+            <select id="dir-filter-sector" class="form-control" onchange="searchDirectory()">
+              <option value="all">All Industries</option>
+              <option value="Tech">Technology</option>
+              <option value="Engineering">Core Engineering</option>
+              <option value="Finance">Banking & Finance</option>
+              <option value="Medical">Medical / Biotech</option>
+              <option value="Science">Sciences Research</option>
+              <option value="Arts">Design & Arts</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dir-filter-edu">Min Qualification</label>
+            <select id="dir-filter-edu" class="form-control" onchange="searchDirectory()">
+              <option value="all">Any Education</option>
+              <option value="10th">10th Pass</option>
+              <option value="12th">12th Science / Com / Arts</option>
+              <option value="Diploma">Diploma Engineering</option>
+              <option value="UG">Graduate (UG)</option>
+              <option value="PG">Postgraduate (PG)</option>
+              <option value="PhD">Doctorate (PhD)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="directory-stats" id="dir-counter-text">
+          Showing 1000 active hiring companies
+        </div>
+
+        <div class="job-listings-grid" id="directory-job-grid" style="margin-top: 1rem;">
+          <!-- Loaded dynamically with pagination -->
+        </div>
+
+        <!-- Pagination Footer Controls -->
+        <div class="directory-pagination">
+          <button class="btn btn-secondary" id="dir-btn-prev" onclick="dirPagePrev()">&larr; Previous</button>
+          <span class="pagination-indicator" id="dir-page-text">Page 1 of 100</span>
+          <button class="btn btn-secondary" id="dir-btn-next" onclick="dirPageNext()">Next &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================= SKILL GAP & ROADMAP SECTION ================= -->
+      <section id="roadmap" class="page-section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Skill Gap & 3-Month Learning Roadmap</h1>
+            <p class="section-subtitle">Analyze skill deficiencies and generate milestone-based learning plans linked to 300k+ courses.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 2rem;">
+          <div class="grid grid-3" style="align-items: flex-end; gap: 1rem;">
+            <div class="form-group">
+              <label for="roadmap-career-select">Select Target Career Role</label>
+              <select id="roadmap-career-select" class="form-control">
+                <option value="Software Engineer">Software Engineer</option>
+                <option value="AI / ML Engineer">AI / ML Engineer</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="Civil Design Engineer">Civil Design Engineer</option>
+                <option value="Mechanical Design Specialist">Mechanical Design Specialist</option>
+                <option value="Clinical Research Associate">Clinical Research Associate</option>
+                <option value="Financial Analyst">Financial Analyst</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="roadmap-user-skills">Your Current Skills (Comma separated)</label>
+              <input type="text" id="roadmap-user-skills" class="form-control" placeholder="e.g. Python, SQL, Communication, Excel" value="Python, SQL, Communication">
+            </div>
+            <div>
+              <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="generateSkillGapRoadmap()">
+                Generate 3-Month Roadmap
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="roadmap-output-container" style="display: none;">
+          <!-- Skill gap score meter & overview -->
+          <div class="dashboard-grid" style="grid-template-columns: 1fr 2fr; margin-bottom: 2rem;">
+            <div class="stat-card" style="text-align: center; padding: 2rem;">
+              <h4 style="color: var(--text-secondary); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 0.5rem;">Target Career Skill Match</h4>
+              <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin: 0.5rem 0;" id="roadmap-match-score">82%</div>
+              <p style="color: var(--text-muted); font-size: 0.85rem;" id="roadmap-career-title-display">Software Engineer</p>
+            </div>
+            <div class="stat-card" style="padding: 1.5rem 2rem;">
+              <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--text-primary);">Skills Breakdown</h3>
+              <div style="margin-bottom: 1rem;">
+                <span style="font-size: 0.85rem; color: var(--success); font-weight: 600;">✓ Already Acquired Skills:</span>
+                <div id="roadmap-acquired-pills" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem;"></div>
+              </div>
+              <div>
+                <span style="font-size: 0.85rem; color: var(--warning); font-weight: 600;">⚠ Missing Target Skills to Learn:</span>
+                <div id="roadmap-missing-pills" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Roadmap Cards -->
+          <h2 style="font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 1rem;">Step-by-Step 3-Month Milestones</h2>
+          <div class="timeline-container" id="roadmap-milestones-grid" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+            <!-- Loaded dynamically -->
+          </div>
+
+          <!-- Recommended Courses Grid -->
+          <h3 style="font-family: var(--font-display); font-size: 1.1rem; margin-bottom: 1rem;">Recommended Courses for Skill Gap</h3>
+          <div class="grid grid-2" id="roadmap-courses-grid">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= AI INTERVIEW PREP SECTION ================= -->
+      <section id="interview" class="page-section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">AI Interview Prep & Question Bank</h1>
+            <p class="section-subtitle">Practice role-specific technical & behavioral interview questions with model answers and key keywords.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 2rem;">
+          <div class="grid grid-3" style="align-items: flex-end; gap: 1rem;">
+            <div class="form-group" style="grid-column: span 2;">
+              <label for="interview-role-select">Select Career Target for Interview Prep</label>
+              <select id="interview-role-select" class="form-control" onchange="loadInterviewQuestions()">
+                <option value="Software Developer">Software Engineer / Developer</option>
+                <option value="Data Scientist">Data Scientist / AI Specialist</option>
+                <option value="Finance Analyst">Financial Analyst / Accountant</option>
+                <option value="General Professional">General Behavioral & HR Interview</option>
+              </select>
+            </div>
+            <div>
+              <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="loadInterviewQuestions()">
+                Load Question Bank
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="interview-questions-list" style="display: flex; flex-direction: column; gap: 1rem;">
+          <!-- Loaded dynamically -->
+        </div>
+      </section>
+
+      <!-- ================= SALARY PREDICTOR SECTION ================= -->
+      <section id="salary" class="page-section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Salary & 5-Year Career Predictor</h1>
+            <p class="section-subtitle">Calculate projected compensation factoring in location tier, experience level, and skill mastery.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+          <div class="card">
+            <h3 style="margin-bottom: 1.5rem; font-family: var(--font-display);">Profile Parameters</h3>
+            <div class="form-group" style="margin-bottom: 1.2rem;">
+              <label for="sal-career-input">Career Title</label>
+              <input type="text" id="sal-career-input" class="form-control" value="Software Engineer" placeholder="e.g. Software Engineer, Data Scientist">
+            </div>
+            <div class="form-group" style="margin-bottom: 1.2rem;">
+              <label for="sal-exp-range">Experience: <span id="sal-exp-val">2</span> Years</label>
+              <input type="range" id="sal-exp-range" min="0" max="10" step="0.5" value="2" class="form-control" oninput="document.getElementById('sal-exp-val').textContent=this.value; calculateSalary();">
+            </div>
+            <div class="form-group" style="margin-bottom: 1.2rem;">
+              <label for="sal-location-select">Location / City Tier</label>
+              <select id="sal-location-select" class="form-control" onchange="calculateSalary()">
+                <option value="Tier 1 Metro (BLR, MUM, CHE, DEL)">Tier 1 Metro (Bangalore, Mumbai, Chennai, Delhi)</option>
+                <option value="Tier 2 City (Coimbatore, Pune, Hyd)">Tier 2 Hub (Coimbatore, Pune, Hyderabad, Kochi)</option>
+                <option value="Tier 3 / Regional">Tier 3 / Other Regional Cities</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label for="sal-skill-rating">Skill Proficiency Rating: <span id="sal-skill-val">4.0</span> / 5.0</label>
+              <input type="range" id="sal-skill-rating" min="1" max="5" step="0.5" value="4.0" class="form-control" oninput="document.getElementById('sal-skill-val').textContent=this.value; calculateSalary();">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="calculateSalary()">Calculate Salary Estimate</button>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <h3 style="margin-bottom: 1.5rem; font-family: var(--font-display);">Estimated Compensation</h3>
+              <div style="text-align: center; padding: 1.5rem; background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.2); border-radius: 16px; margin-bottom: 1.5rem;">
+                <span style="font-size: 0.85rem; color: var(--text-secondary); text-transform: uppercase;">Predicted Annual Package (Avg)</span>
+                <div style="font-size: 2.8rem; font-weight: 800; color: var(--primary); margin: 0.3rem 0;" id="sal-predicted-avg">8.5 LPA</div>
+                <div style="font-size: 0.9rem; color: var(--text-muted);" id="sal-predicted-range">Range: 6.2 LPA - 10.8 LPA</div>
+              </div>
+
+              <h4 style="font-size: 1rem; font-family: var(--font-display); margin-bottom: 0.75rem;">5-Year Salary Growth Trajectory</h4>
+              <div id="sal-trajectory-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= AURA AI ASSISTANT SECTION ================= -->
+      <section id="assistant" class="page-section">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">AURA AI Career Counselor</h1>
+            <p class="section-subtitle">Ask anything regarding study options, career switches, competitive exams, or industry standards.</p>
+          </div>
+        </div>
+
+        <div class="card" style="height: 600px; display: flex; flex-direction: column; padding: 0; overflow: hidden; border: 1px solid var(--border-color);">
+          <!-- Chat Header -->
+          <div style="padding: 1rem 1.5rem; background: rgba(15, 18, 36, 0.8); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 0.75rem;">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: bold;">
+              AI
+            </div>
+            <div>
+              <h3 style="font-size: 1rem; margin: 0;">AURA AI Assistant v2.0</h3>
+              <p style="font-size: 0.75rem; color: var(--success); margin: 0;">● Active & Ready to Assist</p>
+            </div>
+          </div>
+
+          <!-- Chat Body Messages -->
+          <div id="chat-messages-container" style="flex: 1; padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="chat-bubble ai">
+              Hello! I am your AURA AI Career Counselor. Ask me any question like "What course after 12th Bio-Maths?", "AI Engineer skill gap", or "Top jobs in Chennai".
+            </div>
+          </div>
+
+          <!-- Quick Suggestion Chips -->
+          <div id="chat-suggestion-chips" style="padding: 0.5rem 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap; background: rgba(10, 12, 26, 0.5); border-top: 1px solid rgba(255,255,255,0.05);">
+            <span class="suggestion-pill" onclick="sendChatPrompt('What to study after 12th Science?')">What to study after 12th Science?</span>
+            <span class="suggestion-pill" onclick="sendChatPrompt('Highest paying tech careers in India')">Highest paying tech careers</span>
+            <span class="suggestion-pill" onclick="sendChatPrompt('How to become a Data Scientist?')">How to become a Data Scientist?</span>
+          </div>
+
+          <!-- Chat Input Bar -->
+          <div style="padding: 1rem 1.5rem; background: rgba(15, 18, 36, 0.9); border-top: 1px solid var(--border-color); display: flex; gap: 0.75rem;">
+            <input type="text" id="chat-input-text" class="form-control" placeholder="Ask AURA AI a career question..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+            <button class="btn btn-primary" onclick="sendChatMessage()">Send</button>
+          </div>
+        </div>
+      </section>
+
+
+    </main>
+  </div>
+
+  <!-- SVG Defs for linear gradient indicators -->
+  <svg style="width:0; height:0; position:absolute;" aria-hidden="true" focusable="false">
+    <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </svg>
+
+  <!-- Job Application Modal dialog -->
+  <div class="modal-overlay" id="apply-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeApplyModal()">&times;</button>
+      <h2 style="font-family: var(--font-display); margin-bottom: 0.5rem;" id="modal-job-title">Job Application</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.5rem;" id="modal-company-name">Google India | Bangalore</p>
+      
+      <form id="apply-form" onsubmit="submitJobApplication(event)">
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="apply-input-name">Full Name</label>
+          <input type="text" id="apply-input-name" class="form-control" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label for="apply-input-email">Email Address</label>
+          <input type="email" id="apply-input-email" class="form-control" required placeholder="e.g. tamil@example.com">
+        </div>
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label for="apply-input-details">Add cover details or qualifications summary</label>
+          <textarea id="apply-input-details" class="form-control" style="height: 100px; resize: none;" placeholder="Explain why you are a good match..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Submit Application</button>
+      </form>
+
+      <div class="status-banner success" id="apply-success-banner" style="margin-top: 1.5rem;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Application submitted successfully! Recipient HR notified.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Courses Pop-up List Modal -->
+  <div class="modal-overlay" id="all-courses-modal">
+    <div class="modal-content" style="width: 900px; max-width: 95%; max-height: 90vh; display: flex; flex-direction: column;">
+      <button class="modal-close" onclick="closeAllCoursesModal()">&times;</button>
+      <h2 style="font-family: var(--font-display); margin-bottom: 0.25rem;">Global Courses Catalog</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">Select any course to view its direct next-step academic roadmaps and job scopes.</p>
+      
+      <!-- Modal Search Bar -->
+      <div class="form-group" style="margin-bottom: 1.5rem;">
+        <input type="text" id="modal-course-search" class="form-control" placeholder="Search course name (e.g. Agriculture, Computer Science)..." oninput="filterModalCourses()">
+      </div>
+      
+      <!-- Grouped Column Directory -->
+      <div class="modal-courses-directory-grid" id="modal-courses-directory">
+        <!-- Columns loaded dynamically: Secondary/Diploma, UG, PG, PhD -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Script tags -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

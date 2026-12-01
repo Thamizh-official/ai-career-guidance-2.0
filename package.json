@@ -1,0 +1,15 @@
+{
+  "name": "ai-career-guidance-2.0",
+  "version": "2.0.0",
+  "description": "AURA AI Career Guidance Engine v2.0 with AI Assistant, Skill Gap Analysis & Salary Predictor",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node verify-backend.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "sqlite3": "^5.1.7"
+  }
+}
